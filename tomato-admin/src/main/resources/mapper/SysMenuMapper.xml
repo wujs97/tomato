@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tomato.tomatoadmin.mapper.SysMenuMapper">
+    <select id="listInfo" resultType="SysMenu" parameterType="com.tomato.common.query.PageRequest">
+        select * from sys_menu
+
+        where is_deleted = 0
+        <if test="args.hasQuery()">
+            <include refid="com.tomato.tomatoadmin.mapper.ConditionMapper.filterCondition"></include>
+        </if>
+        <if test="!args.hasQuery()">
+            and parent_id=0
+        </if>
+        order by order_num asc
+
+
+    </select>
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tomato.tomatoadmin.mapper.ConditionMapper">
+    <sql id="filterCondition">
+        <if test="args.hasQuery()">
+            <foreach collection="args.queryRequest.query_list" item="value" open="" close="" separator="">
+                ${args.queryRequest.logic_op}
+                <choose>
+                    <when test="value.op == 'in'">
+                        ${value.query_key} in
+                        <foreach collection="value.query_value" item="data" open="(" close=")" separator=",">
+                            #{data}
+                        </foreach>
+                    </when>
+                    <when test="value.op == 'between'">
+                        ${value.query_key} between #{value.query_value[0]} and #{value.query_value[1]}
+                    </when>
+                    <otherwise>
+                        ${value.query_key} ${value.op} #{value.query_value[0]}
+                    </otherwise>
+                </choose>
+            </foreach>
+        </if>
+    </sql>
+</mapper>

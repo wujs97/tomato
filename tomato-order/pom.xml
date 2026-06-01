@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!-- 引入父项目 -->
+	<parent>
+		<groupId>com.tomato</groupId>
+		<artifactId>tomato</artifactId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+	<groupId>com.tomato</groupId>
+	<artifactId>tomato-order</artifactId>
+	<version>${revision}</version>
+	<name>tomato-order</name>
+	<description>订单模块</description>
+
+	<dependencies>
+		<!--自定义通用模块-->
+		<dependency>
+			<groupId>com.tomato</groupId>
+			<artifactId>tomato-common</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.tomato</groupId>
+			<artifactId>tomato-bean</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-core</artifactId>
+		</dependency>
+		<!-- 父项目中我们已经指定了对应的版本, 这里直接使用就行, 不用在引用版本 -->
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<!--指定版本和goals,打包时把jar包也打进去-->
+				<version>2.3.2.RELEASE</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>11</source>
+					<target>11</target>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tomato.tomatoadmin.mapper.PmsProductAttributeCategoryMapper">
+    <select id="listInfo" resultType="PmsProductAttributeCategory" parameterType="com.tomato.common.query.PageRequest">
+        select * from pms_product_attribute_category
+
+        where 1=1
+        <if test="args.hasQuery()">
+            <include refid="com.tomato.tomatoadmin.mapper.ConditionMapper.filterCondition"></include>
+        </if>
+        order by id desc
+
+    </select>
+
+    <select id="getListWithAttr" resultType="PmsProductAttributeCategoryVo">
+        SELECT
+            pac.id,
+            pac.name,
+            pa.id attr_id,
+            pa.name attr_name
+        FROM
+            pms_product_attribute_category pac
+            LEFT JOIN pms_product_attribute pa ON pac.id = pa.product_attribute_category_id
+        AND pa.type=1;
+    </select>
+</mapper>

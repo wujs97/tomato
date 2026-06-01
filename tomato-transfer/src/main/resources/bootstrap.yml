@@ -1,0 +1,17 @@
+spring:
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      config:
+        file-extension: properties
+        prefix: ${spring.application.name}
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+        extension-configs: #可以引入多个公共的配置文件，0代表第一个
+          - data-id: common.properties #公共的配置文件
+            group: DEFAULT_GROUP
+            refresh: true
+      discovery:
+        ip: ${spring.cloud.nacos.discovery.ip}
+swagger:
+  base-package: com.tomato.transfer.controller

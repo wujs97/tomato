@@ -1,0 +1,15 @@
+spring:
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      config:
+        file-extension: properties
+        prefix: ${spring.application.name}
+        server-addr: ${spring.cloud.nacos.discovery.server-addr}
+        extension-configs:
+          - data-id: common.properties
+            group: DEFAULT_GROUP
+            refresh: true
+      discovery:
+        ip: ${spring.cloud.nacos.discovery.ip}
